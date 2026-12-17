@@ -1,0 +1,170 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>길벗교회 기도회 · 路友教会祷告会</title>
+<style>
+@font-face{font-family:F;src:url(media/ko.woff2);font-weight:800}
+*{box-sizing:border-box}body{margin:0;background:#0d1517;color:#fffaf0;font:16px system-ui;overflow:hidden;--gold:#f1d4a1;--light:1}
+:lang(zh) body{font-family:TBMCYXT,'Kaiti SC','PingFang SC',sans-serif}
+#scenes,.photo,#shade{position:fixed;inset:0;z-index:-1}
+#scenes{filter:brightness(var(--light));z-index:-2}
+.photo{background:center/cover no-repeat;opacity:0;transition:opacity 2s}
+#shade{background:linear-gradient(#03080965,transparent 26%,transparent 68%,#020809aa),radial-gradient(ellipse at center,#06101582,#07121526)}
+header,footer,main,nav,button,.line{display:flex;align-items:center}
+header,footer{position:absolute;left:4%;right:4%;justify-content:space-between;z-index:3}
+header{top:4.6vh}footer{bottom:4.3vh}
+button{border:0;background:none;color:inherit;cursor:pointer;justify-content:center;font:inherit;border-radius:40px;padding:10px 14px;gap:9px}
+button:hover{background:#ffffff23}button:disabled{opacity:.28;cursor:default}
+svg{width:23px;height:23px;stroke:currentColor;stroke-width:1.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+header{justify-content:flex-end}
+nav,.circle,#action{background:#10171970;border:1px solid #ffffff47;backdrop-filter:blur(14px)}
+nav{border-radius:50px;padding:4px;font:500 14px system-ui}
+nav button{padding:8px 17px}nav .on{background:#fff4dc;color:#222a29;font-weight:bold}
+main{height:100dvh;justify-content:center;flex-direction:column;text-align:center;text-shadow:0 3px 22px #0007}
+.line{gap:18px;color:var(--gold);font-size:clamp(14px,1.4vw,24px);letter-spacing:.24em;font-weight:600}
+.line:before,.line:after{content:'';width:5vw;height:1px;background:currentColor;opacity:.65}
+h1,#entry{ font-family:F,sans-serif;font-size:clamp(36px,min(7.4vw,13vh),166px);font-weight:800;letter-spacing:-.035em;line-height:1.14;margin:2.6vh 0}
+:lang(zh) h1,:lang(zh) #entry{font-family:inherit;letter-spacing:.05em}
+#entry{width:81vw;max-height:32vh;overflow:auto;outline:none;white-space:pre-wrap;overflow-wrap:anywhere;font-size:calc(min(4vw,7vh) * var(--entryScale,1));line-height:1.34;margin:0 0 5vh;cursor:text}
+#entry:empty:before{content:attr(data-hint);display:inline-block;font:400 clamp(17px,2vw,38px)/1.6 system-ui;letter-spacing:0;color:#fff9eef0;border-bottom:1px solid #fff9ee80;padding:0 .6em .25em}
+#entry:focus:before{display:none}#entry:focus{border-bottom:1px solid #fff7;min-height:1.4em}
+#action{font-weight:650;font-size:clamp(16px,1.35vw,24px);padding:14px 32px}
+#action.start{background:var(--gold);color:#202726;border:none;box-shadow:0 6px 28px #0002}
+#action:hover{filter:brightness(1.12)}
+#clock{font:400 clamp(20px,2vw,40px) system-ui;font-variant-numeric:tabular-nums;letter-spacing:.1em;margin:0 0 4vh}
+.circle{width:46px;height:46px;padding:0}
+#pages{display:flex;align-items:center;gap:4px}
+#pages i{display:block;background:#ffffff75;border-radius:8px;width:7px;height:7px}
+#pages .here i{background:var(--gold);width:28px}
+#pages button{padding:12px 6px}
+#panel{position:absolute;bottom:calc(4vh + 60px);left:4%;width:min(340px,92vw);background:#142123f7;border:1px solid #fff3;padding:22px;border-radius:20px;z-index:5;max-height:75vh;overflow:auto}
+#panel label{display:block;margin:15px 0}input,select{display:block;width:100%;margin:8px 0;accent-color:var(--gold);font-size:15px}
+[hidden]{display:none!important}body.playing main{padding-bottom:14vh}
+body.spare #entry{min-height:1.5em;margin:0;max-height:65vh}
+body.spare #entry:empty:not(:focus):before{opacity:0}body.spare #entry:empty:hover:before{opacity:.8}
+body.idle header,body.idle footer,body.idle #action:not(.start),body.idle #clock{opacity:0;cursor:none}
+body.idle{cursor:none}header,footer,#action,#clock{transition:opacity .6s}
+@media(max-width:600px){nav button{padding:6px 10px}#entry{font-size:calc(6vw * var(--entryScale,1))}#pages button{padding:10px 4px}.circle{width:38px;height:38px}.photo:first-child{background-position:65% center}}
+@media(max-height:480px){#action{padding:7px 18px}#entry{max-height:22vh}body.playing main{padding-bottom:0}}
+@font-face{font-family:TBMCYXT;src:url('media/TBMCYXT.ttf') format('truetype');font-weight:400;font-display:swap}
+html[lang=zh] body,html[lang=zh] :is(h1,#entry,.line,button:not(#ko),#panel),html[lang=zh] #entry:empty:before{font-family:TBMCYXT,'PingFang SC',sans-serif;font-weight:400}
+h1{font-size:calc(clamp(36px,min(7.4vw,13vh),166px) * var(--titleScale,.75))}#sizeValue,#entryValue{float:right;color:var(--gold);font-variant-numeric:tabular-nums}
+#lyrics{position:fixed;top:71%;left:0;width:100%;text-align:center;transform:translateY(-50%);font:400 min(6.7vw,11vh) / 1.35 TBMCYXT,'PingFang SC',sans-serif;color:white;letter-spacing:.03em;text-shadow:0 2px 6px #000b,0 4px 26px #0008;pointer-events:none}
+body.song #shade{background:linear-gradient(#140b0744,transparent 32%,#1d0e0633 48%,#160c06ad 77%,#130803ad)}
+body.song #clock{position:absolute;top:5vh;left:4%;font-size:clamp(16px,1.6vw,26px)}
+body.song #action{z-index:4;position:absolute;bottom:4vh;right:calc(4% + 60px);font-size:15px;padding:10px 18px}
+@media(max-width:740px){body.song #action{bottom:auto;top:13vh;right:4%}}
+</style>
+<div id="scenes"></div><div id="shade"></div>
+<header><nav><button id="ko">한국어</button><button id="zh">中文</button></nav></header>
+<div id="lyrics" lang="zh" hidden></div><main><div class="line" id="label"></div><h1></h1><div id="entry" contenteditable="plaintext-only" spellcheck="false"></div><div id="clock"></div><button id="action"></button></main>
+<footer><button class="circle" id="gear"></button><div id="pages"></div><button class="circle" id="full"></button></footer>
+<aside id="panel" hidden><strong></strong><label><b id="sizeLabel"></b><output id="sizeValue" for="titleSize"></output><input id="titleSize" type="range" min="40" max="120" step="5" value="75"></label><label><b id="entryLabel"></b><output id="entryValue" for="entrySize"></output><input type="range" id="entrySize" min="40" max="160" step="5" value="100"></label><label><span></span><input id="light" type="range" min="15" max="160" value="100"></label><label><span></span><input id="vol" type="range" value="75"></label></aside>
+<script>
+const $=s=>document.querySelector(s), el=id=>$('#'+id), entry=el('entry'), action=el('action'),panel=el('panel'),clock=el('clock')
+const icon=d=>'<svg viewBox="0 0 24 24"><path d="'+d+'"/></svg>'
+el('gear').innerHTML=icon('M9 3L10 1.8H14L15 4L17 5L19.5 4.8L22 9L20.5 11V13L22 15L19.5 19.2L17 19L15 20L14 22.2H10L9 20L7 19L4.5 19.2L2 15L3.5 13V11L2 9L4.5 4.8L7 5L9 4Z M16 12A4 4 0 1 1 8 12A4 4 0 1 1 16 12')
+el('full').innerHTML=icon('M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15')
+const pics=['media/0e170649.jpg','media/bedb2404.jpg','media/10a7c811.jpg','media/song.jpg','media/976c2156.jpg','media/a318bd80.jpg'].map((url,i)=>{let d=document.createElement('div');d.className='photo';d.style.backgroundImage='url('+url+')';if(i===1)d.style.backgroundPosition='center 65%';if(i===2)d.style.backgroundPosition='center bottom';el('scenes').append(d);return d})
+const tracks=[null,new Audio('media/1800.m4a'),new Audio('media/1200.m4a'),new Audio('media/song.m4a')]
+const words=[['길벗교회','기도회','기도제목 나눔','통성기도','침묵기도','기도제목을 입력하세요','기도 시작','잠시 멈춤','계속 기도','다시 시작','설정','배경 밝기','음량','찬양','','내용을 입력하세요','전체 화면','음원 재생 실패 · 다시 시도하세요','여분','이전','다음'],['路友教会','祷告会','分享祷告事项','同声祷告','默祷','请输入祷告事项','开始祷告','暂停','继续祷告','重新开始','设置','背景亮度','音量','赞美','','请输入内容','全屏','播放失败，请重试','备用','上一页','下一页']]
+let lang=0,page=0,running=false,ended=false,token=0,timer,notes={},fades=new Map()
+const tr=n=>words[lang][n],key=()=> 'gilbeotPrayer.'+lang+'.'+(page>3?page-1:page)
+function read(k){try{return localStorage.getItem(k)}catch{}}
+function save(k,v){try{localStorage.setItem(k,v)}catch{}}
+entry.oninput=()=>{notes[key()]=entry.innerText.trim()?entry.innerText:'';save(key(),notes[key()])}
+entry.onblur=()=>{if(!entry.innerText.trim())entry.textContent=''}
+const buttons=Array.from({length:8},(_,i)=>{let b=document.createElement('button');b.innerHTML=i===0?icon('M15 5L8 12L15 19'):i===7?icon('M9 5L16 12L9 19'):'<i></i>';b.onclick=()=>go(i===0?page-1:i===7?page+1:i-1);el('pages').append(b);return b})
+function controls(){
+ action.innerHTML=(running?icon('M8 5V19M16 5V19'):'<svg viewBox="0 0 24 24"><path style="fill:currentColor;stroke:none" d="M6 3L21 12L6 21Z"/></svg>')+tr(!page?6:running?7:ended?9:8)
+}
+function render(){
+ document.documentElement.lang=lang?'zh':'ko'
+ el('ko').className=lang?'':'on';el('zh').className=lang?'on':''
+ el('label').textContent=tr(1)
+ $('h1').textContent=tr(page+2);$('h1').hidden=el('label').hidden=page>2;action.hidden=page>3;document.body.classList.toggle('song',page===3);syncLyrics()
+ action.className=page?'':'start';entry.hidden=!(!page||page>3);clock.hidden=!tracks[page]
+ entry.textContent=notes[key()]??read(key())??'';entry.dataset.hint=tr(page?15:5)
+ document.body.classList.toggle('playing',!!tracks[page]);document.body.classList.toggle('spare',page>3)
+ pics.forEach((d,i)=>d.style.opacity=+(i===page))
+ buttons.forEach((b,i)=>{b.className=i===page+1?'here':'';b.disabled=i===0&&!page||i===7&&page===5;b.title=i===0?tr(19):i===7?tr(20):i===4?tr(13)+' · 赐福与你':i>4?tr(18)+(i-4):tr(i+1)})
+ el('gear').title=$('strong').textContent=tr(10);el('full').title=tr(16)
+ el('entryLabel').textContent=lang?'祷告内容字号':'기도내용 글자 크기'
+ el('sizeLabel').textContent=lang?'标题字号':'제목 글자 크기'
+ panel.querySelectorAll('span').forEach((s,i)=>s.textContent=tr(11+i))
+ controls();wake()
+}
+function wake(){clearTimeout(timer);document.body.classList.remove('idle');if(page&&panel.hidden)timer=setTimeout(()=>document.body.classList.add('idle'),4500)}
+document.onpointermove=wake;document.onpointerdown=wake
+el('ko').onclick=()=>{lang=0;render()};el('zh').onclick=()=>{lang=1;render()}
+el('gear').onclick=()=>{panel.hidden=!panel.hidden;wake()}
+document.addEventListener('pointerdown',e=>{if(!panel.contains(e.target)&&!el('gear').contains(e.target))panel.hidden=true})
+el('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
+for(let id of ['light','vol']){let x=el(id);x.value=read('gp.'+id)||x.value;x.oninput=()=>{save('gp.'+id,x.value);document.body.style.setProperty('--light',el('light').value/100)}}
+el('light').oninput()
+const titleSize=el('titleSize')
+titleSize.value=read('gp.titleSize')||75
+titleSize.oninput=()=>{
+ document.body.style.setProperty('--titleScale',titleSize.value/100)
+ el('sizeValue').value=titleSize.value+'%'
+ save('gp.titleSize',titleSize.value)
+}
+titleSize.oninput()
+const entrySize=el('entrySize')
+entrySize.value=read('gp.entrySize')||100
+entrySize.oninput=()=>{
+ document.body.style.setProperty('--entryScale',entrySize.value/100)
+ el('entryValue').value=entrySize.value+'%'
+ save('gp.entrySize',entrySize.value)
+}
+entrySize.oninput()
+function limit(i){return i===1?1800:i===2?900:(tracks[3].duration||116.048)}
+function fade(a,to,seconds,done){let from=fades.get(a)?.level??0;fades.set(a,{level:from,from,to,start:performance.now(),ms:seconds*1000,done})}
+function stop(a,seconds){if(a)fade(a,0,seconds,()=>a.pause())}
+function play(a,seconds){
+ let id=++token;running=true;ended=false;a.volume=0
+ fades.set(a,{level:0});fade(a,1,seconds)
+ a.play().catch(()=>{if(id===token){running=false;controls();clock.textContent=tr(17);clock.dataset.err='1'}})
+ delete clock.dataset.err;controls()
+}
+function go(n,auto=false){
+ if(n<0||n>5||n===page)return
+ let old=tracks[page];++token;stop(old,auto ? .05 : 4);page=n;running=ended=false;delete clock.dataset.err
+ let a=tracks[n];if(a){a.currentTime=0;play(a,old?4:1.5)}
+ render();tick()
+}
+function toggle(){
+ if(!page)return go(1)
+ let a=tracks[page];if(!a)return
+ if(running){++token;running=false;stop(a,1.6);controls()}
+ else {if(ended||a.currentTime>=limit(page))a.currentTime=0
+ if(!a.paused){running=true;fade(a,1,1.5);controls()}else play(a,1.5)}
+ wake()
+}
+action.onclick=toggle
+const lyricText=['赐福与你','愿主的恩惠慈爱与你同在','愿主的灵时时围绕','恩典降下  赐福与你','平安喜乐天天充满你','赐福与你  赐福与你','']
+const cues=[[0,0],[12.6,1],[18.5,2],[26.4,3],[32.4,4],[39.6,5],[45.7,4],[53,5],[59.1,4],[66.6,5],[72.4,4],[79.7,5],[85.8,4],[93.6,6],[106.6,0]]
+function syncLyrics(){
+ let box=el('lyrics');box.hidden=page!==3
+ if(box.hidden)return
+ const t=tracks[3].currentTime
+ let i=0
+ while(i+1<cues.length&&t>=cues[i+1][0])i++
+ const text=lyricText[cues[i][1]]
+ if(box.textContent!==text)box.textContent=text
+ box.style.opacity=Math.max(0,Math.min(1,(t-cues[i][0])/.26,((cues[i+1]?.[0]??limit(3))-t)/.24))
+}
+function tick(){
+ if(page===3)syncLyrics()
+ for(let [a,f] of fades){
+ if(f.ms){let t=Math.min(1,(performance.now()-f.start)/f.ms);f.level=f.from+(f.to-f.from)*(.5-.5*Math.cos(Math.PI*t));if(t===1){f.ms=0;f.done?.()}}
+ a.volume=el('vol').value/100*f.level*Math.max(0,Math.min(1,(limit(tracks.indexOf(a))-a.currentTime)/4))
+ }
+ let a=tracks[page];if(!a)return
+ let left=Math.max(0,Math.ceil(limit(page)-a.currentTime))
+ if(!clock.dataset.err)clock.textContent=[Math.floor(left/60),left%60].map(v=>String(v).padStart(2,'0')).join(':')
+ if(running&&(!left||a.ended)){if(page===1)return go(2,true);a.pause();running=false;ended=true;controls();wake()}
+}
+setInterval(tick,40)
+document.onkeydown=e=>{if(e.key==='Escape'){panel.hidden=true;entry.blur();wake();return}
+ if(e.target===entry||panel.contains(e.target)||e.altKey||e.metaKey||e.ctrlKey)return
+ let k=e.key;if(['ArrowRight','PageDown','ArrowLeft','PageUp',' ','f','F'].includes(k)){e.preventDefault();if(e.repeat)return;wake();if(k===' ')toggle();else if(k.toLowerCase()==='f')el('full').click();else go(page+(['ArrowRight','PageDown'].includes(k)?1:-1))}}
+render()
+</script></html>
